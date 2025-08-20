@@ -1,0 +1,96 @@
+@charset "UTF-8";
+
+:root {
+    --main-font: "Noto Sans KR", sans-serif;
+    --sub-font: "Noto Serif KR", serif;
+    --main-color: #c27a34;  /* rgb(194,122,52) */
+}
+
+body { font-family: var(--main-font); font-size: 1.6rem; line-height: 1.5; color: #000; }
+.inner { max-width: 1740px; margin: 0 auto; padding: 0 20px; }
+
+
+/* header */
+#header { transition: background 0.5s; border-bottom: 1px solid rgba(255, 255, 255, 0.5); color: #fff; position: absolute; left: 0; top: 0; width: 100%; z-index: 3; }
+#header .inner { display: flex; justify-content: space-between; align-items: center; }
+#header h1 a { display: block; font-size: 0; width: 100px; height: 58px; background: url(../images/common/logo_w.png) no-repeat center / 100%; }
+
+#header nav { margin-left: 50px; margin-right: auto; }
+#header .gnb { display: flex; }
+#header .gnb > li { position: relative; }
+#header .gnb > li:before { transition: all 0.5s; content: ""; display: block; width: 0; height: 4px; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; background:  var(--main-color); }
+#header .gnb > li:hover:before { width: 100%; }
+#header .gnb > li > a  { font-family: var(--sub-font); display: block; font-size: 2rem; padding: 30px 40px; }
+
+#header .gnb > li .depth2 { display: none; position: absolute; width: 600px; color: #000; }
+#header .gnb > li .depth2 li a { transition: all 0.5s; }
+#header .gnb > li .depth2 li { display: inline-block; padding: 15px 10px 10px; }
+#header .gnb > li .depth2 li a:hover { color: var(--main-color); }
+
+#header .btn_ham { font-size: 0; width: 35px; height: 20px; background: url(../images/common/ham_w.png); cursor: pointer; }
+#header .util a { margin-left: 30px; text-align: center; padding-top: 10px; display:inline-block; width: 140px; height: 45px; background: var(--main-color); border-radius: 100px; }
+
+
+/* mgnb */
+#header .mgnb_wrap { color: #000; position: fixed; background:#fbf9f4 ;left: 0; top: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+#header .mgnb { width: 60%; border-top: 1px solid var(--main-color); border-bottom: 1px solid var(--main-color); }
+#header .mgnb > li { display: flex; flex-wrap: wrap; border-top: 1px solid rgba(194, 122, 52, 0.3); padding: 40px; }
+#header .mgnb > li > a { width: 300px; font-size: 3rem; text-transform: uppercase; font-weight: 700; }
+#header .mgnb > li .mdepth2 { width: calc(100% - 300px); gap: 50px; font-size: 2rem; opacity: 0.5; display: flex; align-items: center; }
+#header .mgnb_wrap .mgnb_close { position: absolute; right: 0; top: 0; width: 40px;height: 40px; font-size: 0; background: #000 url(../images/common/i_close_w.svg) no-repeat center / 20px; cursor: pointer; }
+
+
+/* header active 호버라고 생각하기 */
+#header.active { background: #fff; }
+#header.active .gnb { width: 100%; color:#000 } 
+#header.active h1 a { background: url(../images/common/logo_b.png)no-repeat center / 100%; }
+#header.active .btn_ham { background: url(../images/common/ham_b.png); }
+
+/* depth2_bg */
+#header .depth2_bg { display: none; height: 50px; background: #fff; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+
+
+
+
+
+@media (max-width:1200px) {
+    #header { padding: 10px 0; }
+    #header h1 a { width: 70px; height: 40px; }
+    #header .gnb { display: none; }
+    #header .util a { display: none; }
+    #header .mgnb { width: 80%; }
+    #header .mgnb > li  { padding: 20px; }
+    #header .mgnb > li > a { padding: 10px 0; width: 100%; font-size: 2.5rem; }
+    #header .mgnb > li .mdepth2 { gap: 30px; width: 100%; font-size: 1.6rem; }
+    
+
+}
+@media (max-width:800px) {
+    
+    
+
+}
+
+
+/* footer */
+
+#footer { padding: 100px 0; }
+#footer p { color: rgba(0, 0, 0, 0.5); }
+#footer .inner { position: relative; align-items: center; }
+#footer .footer_logo { display: flex; align-items: flex-end; gap: 20px; }
+#footer .cs { position: absolute; text-align: right; right: 20px; top: 0;}
+#footer .call { color: rgba(0, 0, 0, 1); font-weight: 700; }
+#footer .call span { display: block; padding-top: 15px; font-size: 3.5rem; color: var(--main-color); font-family: var(--sub-font); }
+#footer .time { padding-top: 20px; opacity: 0.5;}
+#footer .footer_txt { padding: 30px 0; }
+#footer .footer_txt > span { color: rgba(0, 0, 0, 1); padding-right: 20px; }
+
+
+@media (max-width: 1000px){
+    #footer .cs { position: static; text-align: left; padding-top: 30px; }
+}
+
+@media (max-width: 750px){
+    #footer p { font-size: 1.4rem; }
+    #footer .call { font-size: 1.4rem; }
+}
